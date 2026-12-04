@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Final - Álgebra Lineal</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="recuadro">
+        <div class="encabezado">
+            <h2>Transformaciones Lineales en ℝ²</h2>
+            <p>Unidad 5 · Álgebra Lineal · Ruta A (Editor 2D)</p>
+        </div>
+
+        <div class="contenedor">
+            <!-- Panel Izquierdo: Controles y Datos -->
+            <div class="controles">
+                <label for="figura"><b>1. Figura base:</b></label>
+                <select id="figura" onchange="cambiarFigura()">
+                    <option value="flecha">Flecha asimétrica (4 vértices)</option>
+                    <option value="cuadrado">Cuadrado desplazado (4 vértices)</option>
+                    <option value="triangulo">Triángulo (3 vértices)</option>
+                </select>
+
+                <label for="opcion"><b>2. Transformación T(v) = A·v:</b></label>
+                <select id="opcion" onchange="calcular()">
+                    <option value="identidad">Identidad: I₂ (Original)</option>
+                    <option value="rot90">Rotación 90° (antihoraria)</option>
+                    <option value="rot45">Rotación 45° (antihoraria)</option>
+                    <option value="refX">Reflexión respecto al eje X</option>
+                    <option value="refY">Reflexión respecto al eje Y</option>
+                    <option value="refYX">Reflexión respecto a la recta y = x</option>
+                    <option value="dilatacion">Dilatación (k = 1.5)</option>
+                    <option value="contraccion">Contracción (k = 0.5)</option>
+                    <option value="cero">Contracción nula (k = 0 → Núcleo ℝ²)</option>
+                    <option value="proyX">Proyección eje X: T(x, y) = (x, 0)</option>
+                    <option value="comp1">Composición 1: Rotar 90° y luego Reflejar X (Fx · R90)</option>
+                    <option value="comp2">Composición 2: Reflejar X y luego Rotar 90° (R90 · Fx)</option>
+                    <option value="traslacion">Traslación: T(x, y) = (x + 2, y) [NO lineal]</option>
+                </select>
+
+                <label><b>3. Matriz estándar A y su Inversa A⁻¹:</b></label>
+                <div class="matrices-fila">
+                    <div>
+                        <span class="subtitulo">Matriz A:</span>
+                        <pre id="matrizTxt">[  1   0 ]
+[  0   1 ]</pre>
+                    </div>
+                    <div>
+                        <span class="subtitulo">Inversa A⁻¹:</span>
+                        <pre id="inversaTxt">[  1   0 ]
+[  0   1 ]</pre>
+                    </div>
+                </div>
+
+                <div class="info-box" id="infoTeoria">
+                    <b>Núcleo e Imagen:</b><br>
+                    ker(T) = {(0,0)} (nulidad = 0) | Im(T) = ℝ² (rango = 2)
+                </div>
+
+                <label><b>4. Coordenadas de los vértices:</b></label>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vértice</th>
+                            <th>Original (x, y)</th>
+                            <th>Transformado A·v</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPuntos"></tbody>
+                </table>
+            </div>
+
+            <!-- Panel Derecho: Plano Cartesiano -->
+            <div class="grafica">
+                <canvas id="canvas" width="540" height="540"></canvas>
+                <p class="leyenda">
+                    <span style="color: #2563eb;"><b>■ Azul:</b> Original</span> &nbsp;|&nbsp;
+                    <span style="color: #dc2626;"><b>■ Rojo:</b> Transformada</span> &nbsp;|&nbsp;
+                    <span style="color: #16a34a;"><b>↗ Verde:</b> T(e₁) y T(e₂)</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="transformaciones.js"></script>
+</body>
+</html>
